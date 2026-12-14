@@ -1,5 +1,5 @@
 const express = require("express");
-
+const bookRoutes = require("./routes/book.route");
 const app = express();
 
 app.use(express.json());
@@ -12,6 +12,7 @@ app.get("/api/health", (req, res) => {
 });
 
 //TODO: Mount the books router.
+app.use("/api/books" , bookRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);
